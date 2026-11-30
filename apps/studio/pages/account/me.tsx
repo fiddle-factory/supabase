@@ -1,3 +1,4 @@
+import dlv from 'dlv'
 import { useRouter } from 'next/router'
 import { useEffect } from 'react'
 import { Card, CardContent, CardFooter } from 'ui'
@@ -82,7 +83,9 @@ const PlatformPreferences = () => {
 
   return (
     <>
-      <PreferencesPageHeader description="Manage your account profile, connections, and dashboard experience." />
+      <PreferencesPageHeader
+        description={dlv({ text: 'Manage your account profile, connections, and dashboard settings.' }, 'text')}
+      />
       <PageContainer size="small">
         {isError && (
           <Card>

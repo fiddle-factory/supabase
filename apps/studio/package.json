@@ -110,6 +110,7 @@
     "d3-geo": "^3.1.1",
     "dayjs": "^1.11.10",
     "dev-tools": "workspace:*",
+    "dlv": "1.1.3",
     "effect": "4.0.0-rc.112",
     "file-saver": "^2.0.5",
     "fuse.js": "^7.4.0",
