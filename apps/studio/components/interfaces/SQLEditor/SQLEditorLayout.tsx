@@ -136,7 +136,7 @@ export const SQLEditorLayout = () => {
     <>
       <SQLEditorRunWarningModal />
 
-      <div className="flex flex-col h-full">
+      <div className="flex flex-col h-full bg-blue-500">
         <SQLEditorToolbar />
         <ResizablePanelGroup
           className="relative flex-1 min-h-0"
