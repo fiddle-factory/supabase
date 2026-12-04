@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import * as React from 'react'
 import { PageContainer } from 'ui-patterns/PageContainer'
 import {
   PageHeader,
@@ -22,6 +23,21 @@ export const Route = createFileRoute('/_app/account/security')({
 })
 
 function AccountSecurityPage() {
+  const [descriptionText, setDescriptionText] = React.useState('QA1204-5 description')
+
+  // geneditor-listener-start
+  React.useEffect(() => {
+    const el = document.querySelector('[data-config-id="AccountSecurityPage-description"]')
+    if (!el) return
+    const handler = (e: Event) => {
+      const p = (e as CustomEvent).detail as Record<string, unknown>
+      if (typeof p.descriptionText === 'string') setDescriptionText(p.descriptionText)
+    }
+    el.addEventListener('animation:update', handler)
+    return () => el.removeEventListener('animation:update', handler)
+  }, [])
+  // geneditor-listener-end
+
   const recovery = useAccountRecovery()
   const primaryAction = getPrimarySecurityAction({
     findings: recovery.findings,
@@ -36,8 +52,8 @@ function AccountSecurityPage() {
         <PageHeaderMeta>
           <PageHeaderSummary>
             <PageHeaderTitle>Security QA1204-2</PageHeaderTitle>
-            <PageHeaderDescription>
-              Manage how you sign in, protect your account, and recover access.
+            <PageHeaderDescription data-config-id="AccountSecurityPage-description">
+              {descriptionText}
             </PageHeaderDescription>
           </PageHeaderSummary>
         </PageHeaderMeta>
