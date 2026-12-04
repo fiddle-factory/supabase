@@ -23,7 +23,7 @@ export const Route = createFileRoute('/_app/account/security')({
 })
 
 function AccountSecurityPage() {
-  const [descriptionText, setDescriptionText] = React.useState('QA1204-5 description')
+  const [descriptionText, setDescriptionText] = React.useState('QA1204-6 draft')
 
   // geneditor-listener-start
   React.useEffect(() => {
