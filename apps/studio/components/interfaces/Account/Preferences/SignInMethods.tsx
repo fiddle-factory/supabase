@@ -156,7 +156,7 @@ export const SignInMethods = ({
     <PageSection id="sign-in-methods" className="scroll-mt-6">
       <PageSectionMeta>
         <PageSectionSummary>
-          <PageSectionTitle>Sign-in methods</PageSectionTitle>
+          <PageSectionTitle>Sign-in methods QA1204-4</PageSectionTitle>
           <PageSectionDescription>
             Choose how you sign in to your Supabase account.
           </PageSectionDescription>
