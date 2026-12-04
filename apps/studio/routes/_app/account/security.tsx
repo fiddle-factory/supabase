@@ -35,7 +35,7 @@ function AccountSecurityPage() {
       <PageHeader size="small">
         <PageHeaderMeta>
           <PageHeaderSummary>
-            <PageHeaderTitle>Security</PageHeaderTitle>
+            <PageHeaderTitle>Security QA1204-2</PageHeaderTitle>
             <PageHeaderDescription>
               Manage how you sign in, protect your account, and recover access.
             </PageHeaderDescription>
