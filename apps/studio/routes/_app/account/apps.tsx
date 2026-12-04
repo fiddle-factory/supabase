@@ -36,6 +36,7 @@ function AccountOAuthAppsPage() {
 
   return (
     <>
+      <p className="text-xs text-foreground-light">QA 1204</p>
       <PageHeader size="small">
         <PageHeaderMeta>
           <PageHeaderSummary>
