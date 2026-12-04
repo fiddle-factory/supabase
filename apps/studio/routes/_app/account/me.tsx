@@ -39,7 +39,14 @@ export const Route = createFileRoute('/_app/account/me')({
 })
 
 function AccountMePage() {
-  return IS_PLATFORM ? <PlatformPreferences /> : <SelfHostedPreferences />
+  return (
+    <>
+      <PageContainer size="small">
+        <p className="pt-4 text-xs text-foreground-lighter">QA 1204 fix</p>
+      </PageContainer>
+      {IS_PLATFORM ? <PlatformPreferences /> : <SelfHostedPreferences />}
+    </>
+  )
 }
 
 const PreferencesPageHeader = ({ description }: { description: string }) => (
