@@ -1,7 +1,7 @@
 import HCaptcha from '@hcaptcha/react-hcaptcha'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'sonner'
 import { Button, Form, FormControl, FormField, Input } from 'ui'
@@ -23,6 +23,14 @@ const codeSchema = z.object({
 
 type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>
 type CodeFormData = z.infer<typeof codeSchema>
+
+type ForgotPasswordFormPreset = { email?: string; isSending?: boolean }
+
+/**
+ * Presets the email form's state, so previews can show it as it looks while
+ * the reset code request is in flight. Empty by default.
+ */
+export const ForgotPasswordFormPresetContext = createContext<ForgotPasswordFormPreset>({})
 
 export const ForgotPasswordWizard = () => {
   const [email, setEmail] = useState('')
@@ -110,10 +118,11 @@ const ConfirmResetCodeForm = ({ email }: { email: string }) => {
 const ForgotPasswordForm = ({ onSuccess }: { onSuccess: (email: string) => void }) => {
   const captchaRef = useRef<HCaptcha>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
+  const preset = useContext(ForgotPasswordFormPresetContext)
 
   const forgotPasswordForm = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
-    defaultValues: { email: '' },
+    defaultValues: { email: preset.email ?? '' },
   })
 
   const { mutate: resetPassword, isPending } = useResetPasswordMutation({
@@ -126,6 +135,7 @@ const ForgotPasswordForm = ({ onSuccess }: { onSuccess: (email: string) => void 
       toast.error(`Failed to send reset email: ${error.message}`)
     },
   })
+  const isSending = isPending || !!preset.isSending
 
   const onForgotPassword: SubmitHandler<ForgotPasswordFormData> = async (data) => {
     let token = captchaToken
@@ -163,7 +173,7 @@ const ForgotPasswordForm = ({ onSuccess }: { onSuccess: (email: string) => void 
                   {...field}
                   type="email"
                   placeholder="you@example.com"
-                  disabled={isPending}
+                  disabled={isSending}
                   autoComplete="email"
                 />
               </FormControl>
@@ -193,8 +203,8 @@ const ForgotPasswordForm = ({ onSuccess }: { onSuccess: (email: string) => void 
           form="forgot-password-form"
           type="submit"
           size="medium"
-          disabled={isPending}
-          loading={isPending}
+          disabled={isSending}
+          loading={isSending}
         >
           Send reset code
         </Button>
