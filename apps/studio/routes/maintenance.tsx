@@ -1,10 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { SupabaseLogoMark } from 'common/SupabaseWordmark'
 import { RefreshCwIcon } from 'lucide-react'
-import { useTheme } from 'next-themes'
-import { useMemo } from 'react'
 import { Button, cn } from 'ui'
-
-import { BASE_PATH } from '@/lib/constants'
 
 export const Route = createFileRoute('/maintenance')({
   component: Maintenance,
@@ -25,21 +22,12 @@ function Maintenance() {
 }
 
 function MaintenancePage() {
-  const { resolvedTheme } = useTheme()
-  const isDarkMode = resolvedTheme?.includes('dark')
-
-  const imgUrl = useMemo(
-    () =>
-      isDarkMode ? `${BASE_PATH}/img/supabase-dark.svg` : `${BASE_PATH}/img/supabase-light.svg`,
-    [isDarkMode]
-  )
-
   return (
     <>
       <title>Supabase | Under Maintenance</title>
       <div className="flex flex-col items-center gap-6 text-center">
         <div className="flex items-center justify-center mb-4">
-          <img src={imgUrl} alt="Supabase" className="h-8" />
+          <SupabaseLogoMark className="h-8 w-8" />
         </div>
         <div className="space-y-1">
           <h1 className="text-2xl font-medium text-foreground">Under Maintenance</h1>

@@ -1,12 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { useTheme } from 'next-themes'
+import { SupabaseLogoMark } from 'common/SupabaseWordmark'
 import { useEffect, useState } from 'react'
 import { Button } from 'ui'
 
-import { BASE_PATH } from '@/lib/constants'
-
 export function NotFoundPage() {
-  const { resolvedTheme } = useTheme()
   const [show404, setShow404] = useState<boolean>(false)
 
   useEffect(() => {
@@ -22,16 +19,7 @@ export function NotFoundPage() {
           <div className="flex shrink-0 grow items-center lg:grow-0">
             <div className="flex w-full items-center justify-between md:w-auto">
               <Link to="/organizations">
-                <img
-                  src={
-                    resolvedTheme?.includes('dark')
-                      ? `${BASE_PATH}/img/supabase-dark.svg`
-                      : `${BASE_PATH}/img/supabase-light.svg`
-                  }
-                  alt="supabase"
-                  height={24}
-                  width={120}
-                />
+                <SupabaseLogoMark height={24} width={24} />
               </Link>
             </div>
           </div>

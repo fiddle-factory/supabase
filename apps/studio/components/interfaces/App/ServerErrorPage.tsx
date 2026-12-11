@@ -1,17 +1,15 @@
 import { Link, useLocation, useNavigate } from '@tanstack/react-router'
-import { useTheme } from 'next-themes'
+import { SupabaseLogoMark } from 'common/SupabaseWordmark'
 import { Button } from 'ui'
 
 import { SupportLink } from '@/components/interfaces/Support/SupportLink'
 import { useLastVisitedOrganization } from '@/hooks/misc/useLastVisitedOrganization'
 import { useSignOut } from '@/lib/auth'
-import { BASE_PATH } from '@/lib/constants'
 
 export function ServerErrorPage() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const signOut = useSignOut()
-  const { resolvedTheme } = useTheme()
 
   const { lastVisitedOrganization } = useLastVisitedOrganization()
   const headBackPath = lastVisitedOrganization
@@ -31,16 +29,7 @@ export function ServerErrorPage() {
           <div className="flex shrink-0 grow items-center lg:grow-0">
             <div className="flex w-full items-center justify-between md:w-auto">
               <Link to="/organizations">
-                <img
-                  src={
-                    resolvedTheme?.includes('dark')
-                      ? `${BASE_PATH}/img/supabase-dark.svg`
-                      : `${BASE_PATH}/img/supabase-light.svg`
-                  }
-                  alt=""
-                  height={24}
-                  width={120}
-                />
+                <SupabaseLogoMark height={24} width={24} />
               </Link>
             </div>
           </div>
